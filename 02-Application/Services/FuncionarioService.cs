@@ -1,0 +1,47 @@
+using FuncionariosApi.Application.DTOs;
+using FuncionariosApi.Application.Interfaces;
+using FuncionariosApi.Domain.Entities;
+using FuncionariosApi.Domain.Interfaces;
+
+namespace FuncionariosApi.Application.Services;
+
+public class FuncionarioService(IFuncionarioRepository funcionarioRepository) : IFuncionarioService
+{
+    public async Task<FuncionarioOutputDto> CreateAsync(FuncionarioInputDto dto)
+    {
+        var funcionario = new Funcionario
+        {
+            Nome = dto.Nome,
+            Cargo = dto.Cargo,
+            Salario = dto.Salario,
+            Departamento = dto.Departamento
+        };
+
+        await funcionarioRepository.AddAsync(funcionario);
+        await funcionarioRepository.SaveChangesAsync();
+
+        return ToOutputDto(funcionario);
+    }
+
+    public Task<IEnumerable<FuncionarioOutputDto>> GetAllAsync() =>
+        throw new NotImplementedException();
+
+    public Task<FuncionarioOutputDto> GetByIdAsync(int id) =>
+        throw new NotImplementedException();
+
+    public Task UpdateAsync(int id, FuncionarioInputDto dto) =>
+        throw new NotImplementedException();
+
+    public Task DeleteAsync(int id) =>
+        throw new NotImplementedException();
+
+    private static FuncionarioOutputDto ToOutputDto(Funcionario funcionario) => new()
+    {
+        Id = funcionario.Id,
+        Nome = funcionario.Nome,
+        Cargo = funcionario.Cargo,
+        Salario = funcionario.Salario,
+        Departamento = funcionario.Departamento,
+        Ativo = funcionario.Ativo
+    };
+}
