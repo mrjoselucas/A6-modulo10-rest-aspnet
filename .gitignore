@@ -3,3 +3,4 @@ obj/
 .vs/
 work/
 appsettings.Development.json
+*.csproj.user
