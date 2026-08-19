@@ -11,4 +11,13 @@ public class AppDbContext : DbContext
     }
 
     public DbSet<Funcionario> Funcionarios { get; set; } = null!;
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Funcionario>()
+            .Property(funcionario => funcionario.Salario)
+            .HasPrecision(18, 2);
+    }
 }
