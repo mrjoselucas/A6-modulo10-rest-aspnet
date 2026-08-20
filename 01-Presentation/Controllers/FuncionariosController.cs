@@ -6,8 +6,14 @@ namespace FuncionariosApi.Presentation.Controllers;
 
 [ApiController]
 [Route("api/funcionarios")]
+/// <summary>
+/// Disponibiliza endpoints para gerenciamento de funcionários.
+/// </summary>
 public class FuncionariosController(IFuncionarioService funcionarioService) : ControllerBase
 {
+    /// <summary>
+    /// Lista todos os funcionários cadastrados.
+    /// </summary>
     [HttpGet]
     [ProducesResponseType(
         typeof(IEnumerable<FuncionarioOutputDto>),
@@ -19,6 +25,9 @@ public class FuncionariosController(IFuncionarioService funcionarioService) : Co
         return Ok(funcionarios);
     }
 
+    /// <summary>
+    /// Busca um funcionário pelo identificador.
+    /// </summary>
     [HttpGet("{id:int}")]
     [ProducesResponseType(typeof(FuncionarioOutputDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -36,6 +45,9 @@ public class FuncionariosController(IFuncionarioService funcionarioService) : Co
         }
     }
 
+    /// <summary>
+    /// Atualiza os dados de um funcionário.
+    /// </summary>
     [HttpPut("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -53,6 +65,9 @@ public class FuncionariosController(IFuncionarioService funcionarioService) : Co
         }
     }
 
+    /// <summary>
+    /// Exclui um funcionário pelo identificador.
+    /// </summary>
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -70,6 +85,9 @@ public class FuncionariosController(IFuncionarioService funcionarioService) : Co
         }
     }
 
+    /// <summary>
+    /// Cadastra um novo funcionário.
+    /// </summary>
     [HttpPost]
     [ProducesResponseType(typeof(FuncionarioOutputDto), StatusCodes.Status201Created)]
     public async Task<ActionResult<FuncionarioOutputDto>> Create(FuncionarioInputDto dto)
