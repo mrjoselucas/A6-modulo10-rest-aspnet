@@ -36,6 +36,23 @@ public class FuncionariosController(IFuncionarioService funcionarioService) : Co
         }
     }
 
+    [HttpPut("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Update(int id, FuncionarioInputDto dto)
+    {
+        try
+        {
+            await funcionarioService.UpdateAsync(id, dto);
+
+            return NoContent();
+        }
+        catch (KeyNotFoundException)
+        {
+            return NotFound();
+        }
+    }
+
     [HttpPost]
     [ProducesResponseType(typeof(FuncionarioOutputDto), StatusCodes.Status201Created)]
     public async Task<ActionResult<FuncionarioOutputDto>> Create(FuncionarioInputDto dto)
