@@ -30,8 +30,17 @@ public class FuncionarioService(IFuncionarioRepository funcionarioRepository) : 
         return funcionarios.Select(ToOutputDto);
     }
 
-    public Task<FuncionarioOutputDto> GetByIdAsync(int id) =>
-        throw new NotImplementedException();
+    public async Task<FuncionarioOutputDto> GetByIdAsync(int id)
+    {
+        var funcionario = await funcionarioRepository.GetByIdAsync(id);
+
+        if (funcionario is null)
+        {
+            throw new KeyNotFoundException("Funcionário não encontrado.");
+        }
+
+        return ToOutputDto(funcionario);
+    }
 
     public Task UpdateAsync(int id, FuncionarioInputDto dto) =>
         throw new NotImplementedException();
