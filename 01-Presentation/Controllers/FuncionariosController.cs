@@ -8,7 +8,17 @@ namespace FuncionariosApi.Presentation.Controllers;
 [Route("api/funcionarios")]
 public class FuncionariosController(IFuncionarioService funcionarioService) : ControllerBase
 {
-   
+    [HttpGet]
+    [ProducesResponseType(
+        typeof(IEnumerable<FuncionarioOutputDto>),
+        StatusCodes.Status200OK)]
+    public async Task<ActionResult<IEnumerable<FuncionarioOutputDto>>> GetAll()
+    {
+        var funcionarios = await funcionarioService.GetAllAsync();
+
+        return Ok(funcionarios);
+    }
+
     [HttpPost]
     [ProducesResponseType(typeof(FuncionarioOutputDto), StatusCodes.Status201Created)]
     public async Task<ActionResult<FuncionarioOutputDto>> Create(FuncionarioInputDto dto)
