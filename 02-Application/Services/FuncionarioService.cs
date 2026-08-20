@@ -23,8 +23,12 @@ public class FuncionarioService(IFuncionarioRepository funcionarioRepository) : 
         return ToOutputDto(funcionario);
     }
 
-    public Task<IEnumerable<FuncionarioOutputDto>> GetAllAsync() =>
-        throw new NotImplementedException();
+    public async Task<IEnumerable<FuncionarioOutputDto>> GetAllAsync()
+    {
+        var funcionarios = await funcionarioRepository.GetAllAsync();
+
+        return funcionarios.Select(ToOutputDto);
+    }
 
     public Task<FuncionarioOutputDto> GetByIdAsync(int id) =>
         throw new NotImplementedException();
