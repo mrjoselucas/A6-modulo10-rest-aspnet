@@ -19,6 +19,23 @@ public class FuncionariosController(IFuncionarioService funcionarioService) : Co
         return Ok(funcionarios);
     }
 
+    [HttpGet("{id:int}")]
+    [ProducesResponseType(typeof(FuncionarioOutputDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<FuncionarioOutputDto>> GetById(int id)
+    {
+        try
+        {
+            var funcionario = await funcionarioService.GetByIdAsync(id);
+
+            return Ok(funcionario);
+        }
+        catch (KeyNotFoundException)
+        {
+            return NotFound();
+        }
+    }
+
     [HttpPost]
     [ProducesResponseType(typeof(FuncionarioOutputDto), StatusCodes.Status201Created)]
     public async Task<ActionResult<FuncionarioOutputDto>> Create(FuncionarioInputDto dto)
