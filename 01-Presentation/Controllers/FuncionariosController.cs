@@ -53,6 +53,23 @@ public class FuncionariosController(IFuncionarioService funcionarioService) : Co
         }
     }
 
+    [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Delete(int id)
+    {
+        try
+        {
+            await funcionarioService.DeleteAsync(id);
+
+            return NoContent();
+        }
+        catch (KeyNotFoundException)
+        {
+            return NotFound();
+        }
+    }
+
     [HttpPost]
     [ProducesResponseType(typeof(FuncionarioOutputDto), StatusCodes.Status201Created)]
     public async Task<ActionResult<FuncionarioOutputDto>> Create(FuncionarioInputDto dto)
