@@ -60,8 +60,18 @@ public class FuncionarioService(IFuncionarioRepository funcionarioRepository) : 
         await funcionarioRepository.SaveChangesAsync();
     }
 
-    public Task DeleteAsync(int id) =>
-        throw new NotImplementedException();
+    public async Task DeleteAsync(int id)
+    {
+        var funcionario = await funcionarioRepository.GetByIdAsync(id);
+
+        if (funcionario is null)
+        {
+            throw new KeyNotFoundException("Funcionário não encontrado.");
+        }
+
+        funcionarioRepository.Delete(funcionario);
+        await funcionarioRepository.SaveChangesAsync();
+    }
 
     private static FuncionarioOutputDto ToOutputDto(Funcionario funcionario) => new()
     {
